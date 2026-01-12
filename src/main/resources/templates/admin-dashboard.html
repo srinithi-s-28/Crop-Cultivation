@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Crop Cultivation System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-logo">🌾 CropCultivation - Admin</h1>
+            <div class="nav-menu">
+                <span class="nav-link" th:text="'Welcome, ' + ${username}"></span>
+                <a href="/logout" class="btn btn-secondary">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="dashboard">
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="sidebar-link active">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                <a href="/admin/users" class="sidebar-link">
+                    <span class="icon">👥</span> Manage Users
+                </a>
+                <a href="#" class="sidebar-link" onclick="showSection('stats')">
+                    <span class="icon">📈</span> System Stats
+                </a>
+                <a href="#" class="sidebar-link" onclick="showSection('fields')">
+                    <span class="icon">🏞️</span> All Fields
+                </a>
+                <a href="#" class="sidebar-link" onclick="showSection('schedules')">
+                    <span class="icon">📅</span> All Schedules
+                </a>
+                <a href="#" class="sidebar-link" onclick="showSection('fertilizers')">
+                    <span class="icon">🧪</span> Manage Fertilizers
+                </a>
+                <a href="#" class="sidebar-link" onclick="showSection('reports')">
+                    <span class="icon">📈</span> System Reports
+                </a>
+            </nav>
+        </aside>
+
+        <div class="main-content">
+            <div class="section-header">
+                <h2>Admin Dashboard</h2>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <h3>25</h3>
+                        <p>Total Users</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🌾</div>
+                    <div class="stat-info">
+                        <h3>12</h3>
+                        <p>Crop Types</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏞️</div>
+                    <div class="stat-info">
+                        <h3>150</h3>
+                        <p>Total Fields</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-info">
+                        <h3>45</h3>
+                        <p>Active Schedules</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Overview Section -->
+            <div id="dashboard-section" class="content-section active">
+                <div class="dashboard-content">
+                    <div class="card">
+                        <h3>Admin Functions</h3>
+                        <ul>
+                            <li>✅ Manage user accounts and permissions</li>
+                            <li>✅ Add/Edit crop varieties and information</li>
+                            <li>✅ Manage fertilizer database</li>
+                            <li>✅ View system-wide reports and analytics</li>
+                            <li>✅ Monitor all farming activities</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Recent System Activity</h3>
+                        <div class="activity-list">
+                            <p>• New farmer registered: John Smith</p>
+                            <p>• Crop schedule created for Field #23</p>
+                            <p>• Fertilizer application recorded</p>
+                            <p>• Harvest completed for Rice crop</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Management Section -->
+            <div id="users-section" class="content-section">
+                <div class="section-header">
+                    <h2>👥 User Management</h2>
+                    <button class="btn btn-primary" onclick="showAddUserModal()">Add New User</button>
+                </div>
+                
+                <div class="cards-grid">
+                    <div class="card user-card">
+                        <h3>admin</h3>
+                        <p><strong>Role:</strong> ADMIN</p>
+                        <p><strong>Email:</strong> admin@crop.com</p>
+                        <p><strong>Full Name:</strong> System Admin</p>
+                        <div class="card-actions">
+                            <button class="btn btn-secondary" onclick="editUser('admin')">Edit</button>
+                            <button class="btn btn-danger" onclick="deleteUser('admin')">Delete</button>
+                        </div>
+                    </div>
+                    
+                    <div class="card user-card">
+                        <h3>farmer</h3>
+                        <p><strong>Role:</strong> FARMER</p>
+                        <p><strong>Email:</strong> farmer@crop.com</p>
+                        <p><strong>Full Name:</strong> Demo Farmer</p>
+                        <div class="card-actions">
+                            <button class="btn btn-secondary" onclick="editUser('farmer')">Edit</button>
+                            <button class="btn btn-danger" onclick="deleteUser('farmer')">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Statistics Section -->
+            <div id="stats-section" class="content-section">
+                <div class="section-header">
+                    <h2>📈 System Statistics</h2>
+                    <button class="btn btn-primary" onclick="generateReport()">Generate Report</button>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-info">
+                            <h3>25</h3>
+                            <p>Total Users</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🌾</div>
+                        <div class="stat-info">
+                            <h3>12</h3>
+                            <p>Crop Types</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🏞️</div>
+                        <div class="stat-info">
+                            <h3>150</h3>
+                            <p>Total Fields</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📅</div>
+                        <div class="stat-info">
+                            <h3>45</h3>
+                            <p>Active Schedules</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>System Performance Metrics</h3>
+                    <div class="metrics-grid">
+                        <div class="metric-item">
+                            <span class="metric-label">Database Size:</span>
+                            <span class="metric-value">2.5 GB</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Active Sessions:</span>
+                            <span class="metric-value">18</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">System Uptime:</span>
+                            <span class="metric-value">99.8%</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Response Time:</span>
+                            <span class="metric-value">120ms</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- All Fields Section -->
+            <div id="fields-section" class="content-section">
+                <div class="section-header">
+                    <h2>🏞️ All Fields</h2>
+                </div>
+                
+                <div class="cards-grid">
+                    <div class="card field-card">
+                        <h3>North Field</h3>
+                        <p><strong>Owner:</strong> farmer</p>
+                        <p><strong>Location:</strong> Village A</p>
+                        <p><strong>Area:</strong> 2.5 hectares</p>
+                        <p><strong>Soil Type:</strong> Loamy</p>
+                    </div>
+                    
+                    <div class="card field-card">
+                        <h3>South Field</h3>
+                        <p><strong>Owner:</strong> farmer</p>
+                        <p><strong>Location:</strong> Village B</p>
+                        <p><strong>Area:</strong> 1.8 hectares</p>
+                        <p><strong>Soil Type:</strong> Clay</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- All Schedules Section -->
+            <div id="schedules-section" class="content-section">
+                <div class="section-header">
+                    <h2>📅 All Crop Schedules</h2>
+                </div>
+                
+                <div class="cards-grid">
+                    <div class="card schedule-card">
+                        <h3>Rice - North Field</h3>
+                        <p><strong>Owner:</strong> farmer</p>
+                        <p><strong>Status:</strong> Growing</p>
+                        <p><strong>Planting Date:</strong> 2024-10-01</p>
+                        <p><strong>Expected Harvest:</strong> 2024-12-15</p>
+                    </div>
+                    
+                    <div class="card schedule-card">
+                        <h3>Wheat - South Field</h3>
+                        <p><strong>Owner:</strong> farmer</p>
+                        <p><strong>Status:</strong> Planted</p>
+                        <p><strong>Planting Date:</strong> 2024-10-15</p>
+                        <p><strong>Expected Harvest:</strong> 2025-01-30</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manage Fertilizers Section -->
+            <div id="fertilizers-section" class="content-section">
+                <div class="section-header">
+                    <h2>🧪 Manage Fertilizers</h2>
+                    <button class="btn btn-primary" onclick="showAddFertilizerModal()">Add New Fertilizer</button>
+                </div>
+                
+                <div class="cards-grid">
+                    <div class="card fertilizer-card">
+                        <h3>NPK 10-26-26</h3>
+                        <p><strong>Type:</strong> Chemical</p>
+                        <p><strong>Composition:</strong> N:10%, P:26%, K:26%</p>
+                        <p><strong>Application Rate:</strong> 200-250 kg/hectare</p>
+                        <div class="card-actions">
+                            <button class="btn btn-secondary" onclick="editFertilizer('NPK 10-26-26')">Edit</button>
+                            <button class="btn btn-danger" onclick="deleteFertilizer('NPK 10-26-26')">Delete</button>
+                        </div>
+                    </div>
+                    
+                    <div class="card fertilizer-card">
+                        <h3>Urea</h3>
+                        <p><strong>Type:</strong> Chemical</p>
+                        <p><strong>Composition:</strong> N:46%</p>
+                        <p><strong>Application Rate:</strong> 100-150 kg/hectare</p>
+                        <div class="card-actions">
+                            <button class="btn btn-secondary" onclick="editFertilizer('Urea')">Edit</button>
+                            <button class="btn btn-danger" onclick="deleteFertilizer('Urea')">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Reports Section -->
+            <div id="reports-section" class="content-section">
+                <div class="section-header">
+                    <h2>📈 System Reports</h2>
+                    <button class="btn btn-primary" onclick="generateReport()">Generate Report</button>
+                </div>
+                
+                <div class="cards-grid">
+                    <div class="card report-card">
+                        <h3>📊 User Activity Report</h3>
+                        <p><strong>Generated:</strong> Today, 10:30 AM</p>
+                        <p><strong>Total Logins:</strong> 156 (Last 7 days)</p>
+                        <p><strong>Active Users:</strong> 18</p>
+                        <div class="card-actions">
+                            <button class="btn btn-secondary" onclick="downloadPDF('user-activity')">Download PDF</button>
+                        </div>
+                    </div>
+                    
+                    <div class="card report-card">
+                        <h3>🌾 Crop Performance Report</h3>
+                        <p><strong>Generated:</strong> Yesterday</p>
+                        <p><strong>Total Fields:</strong> 150</p>
+                        <p><strong>Active Schedules:</strong> 45</p>
+                        <div class="card-actions">
+                            <button class="btn btn-secondary" onclick="downloadPDF('crop-performance')">Download PDF</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add User Modal -->
+    <div id="addUserModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New User</h3>
+                <span class="close" onclick="closeAddUserModal()">&times;</span>
+            </div>
+            <form id="addUserForm" onsubmit="submitAddUser(event)">
+                <div class="form-group">
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <div class="form-group">
+                    <label for="fullName">Full Name:</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="role">Role:</label>
+                    <select id="role" name="role" required>
+                        <option value="FARMER">Farmer</option>
+                        <option value="ADMIN">Admin</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeAddUserModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add User</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let activeSection = 'dashboard';
+        
+        function showSection(sectionName) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            const targetSection = document.getElementById(sectionName + '-section');
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+            
+            // Update active sidebar link
+            const sidebarLinks = document.querySelectorAll('.sidebar-link');
+            sidebarLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Find and activate the clicked link
+            event.target.closest('.sidebar-link').classList.add('active');
+            
+            // Update active section variable
+            activeSection = sectionName;
+        }
+        
+        function showAddUserModal() {
+            document.getElementById('addUserModal').style.display = 'block';
+        }
+
+        function closeAddUserModal() {
+            document.getElementById('addUserModal').style.display = 'none';
+            document.getElementById('addUserForm').reset();
+        }
+
+        function submitAddUser(event) {
+            event.preventDefault();
+
+            const formData = new FormData(event.target);
+            const userData = {
+                username: formData.get('username'),
+                password: formData.get('password'),
+                fullName: formData.get('fullName'),
+                email: formData.get('email'),
+                role: formData.get('role')
+            };
+
+            fetch('/api/users/add', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: new URLSearchParams(userData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showNotification('User ' + userData.username + ' added successfully!', 'success');
+                    closeAddUserModal();
+                    // Refresh the users section
+                    location.reload();
+                } else {
+                    showNotification(data.message || 'Failed to add user. Please try again.', 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showNotification('An error occurred while adding the user.', 'error');
+            });
+        }
+        
+        function showAddFertilizerModal() {
+            const fertilizerName = prompt('Enter fertilizer name:');
+            if (fertilizerName) {
+                const type = prompt('Enter fertilizer type (Chemical/Organic):') || 'Chemical';
+                const composition = prompt('Enter composition:') || 'N/A';
+                
+                // Add new fertilizer card
+                const fertilizersContainer = document.querySelector('#fertilizers-section .cards-grid');
+                const newFertilizer = document.createElement('div');
+                newFertilizer.className = 'card fertilizer-card';
+                newFertilizer.innerHTML = `
+                    <h3>${fertilizerName}</h3>
+                    <p><strong>Type:</strong> ${type}</p>
+                    <p><strong>Composition:</strong> ${composition}</p>
+                    <p><strong>Application Rate:</strong> As per requirement</p>
+                    <div class="card-actions">
+                        <button class="btn btn-secondary" onclick="editFertilizer('${fertilizerName}')">Edit</button>
+                        <button class="btn btn-danger" onclick="deleteFertilizer('${fertilizerName}')">Delete</button>
+                    </div>
+                `;
+                fertilizersContainer.appendChild(newFertilizer);
+                showNotification('Fertilizer ' + fertilizerName + ' added successfully!', 'success');
+            }
+        }
+        
+        function editFertilizer(name) {
+            const newComposition = prompt('Enter new composition for ' + name + ':');
+            if (newComposition) {
+                const card = event.target.closest('.card');
+                const compositionElement = card.querySelector('p:nth-child(3)');
+                compositionElement.innerHTML = '<strong>Composition:</strong> ' + newComposition;
+                showNotification('Fertilizer ' + name + ' updated successfully!', 'success');
+            }
+        }
+        
+        function deleteFertilizer(name) {
+            if (confirm('Are you sure you want to delete fertilizer: ' + name + '?')) {
+                event.target.closest('.card').remove();
+                showNotification('Fertilizer ' + name + ' deleted successfully!', 'success');
+            }
+        }
+        
+        function deleteUser(username) {
+            if (confirm('Are you sure you want to delete user: ' + username + '?')) {
+                // Remove the user card from DOM
+                event.target.closest('.card').remove();
+                showNotification('User ' + username + ' deleted successfully!', 'success');
+            }
+        }
+        
+        function editUser(username) {
+            const newName = prompt('Enter new full name for ' + username + ':');
+            if (newName) {
+                // Update the user card
+                const card = event.target.closest('.card');
+                const nameElement = card.querySelector('p:nth-child(4)');
+                nameElement.innerHTML = '<strong>Full Name:</strong> ' + newName;
+                showNotification('User ' + username + ' updated successfully!', 'success');
+            }
+        }
+        
+        function generateReport() {
+            showNotification('Report generated successfully!', 'success');
+            // Add a new report card
+            const reportsContainer = document.querySelector('#reports-section .cards-grid');
+            const newReport = document.createElement('div');
+            newReport.className = 'card report-card';
+            newReport.innerHTML = `
+                <h3>📊 New System Report</h3>
+                <p><strong>Generated:</strong> Just now</p>
+                <p><strong>Status:</strong> Ready</p>
+                <p><strong>Size:</strong> 2.3 MB</p>
+                <div class="card-actions">
+                    <button class="btn btn-secondary" onclick="downloadPDF('new-report')">Download PDF</button>
+                </div>
+            `;
+            reportsContainer.appendChild(newReport);
+        }
+        
+        function downloadPDF(reportType) {
+            showNotification('PDF download started for ' + reportType + ' report', 'success');
+            
+            // Create detailed PDF content based on report type
+            let pdfContent = generatePDFContent(reportType);
+            
+            const link = document.createElement('a');
+            link.href = 'data:text/html;base64,' + pdfContent;
+            link.download = reportType + '-report.html';
+            link.click();
+        }
+        
+        function generatePDFContent(reportType) {
+            // Create a simple HTML-to-PDF approach
+            const currentDate = new Date().toLocaleDateString();
+            
+            // Create HTML content and convert to PDF-like format
+            const htmlContent = `
+                <html>
+                <head><title>${reportType} Report</title></head>
+                <body style="font-family: Arial; padding: 20px;">
+                    <h1>Crop Cultivation System Report</h1>
+                    <h2>Report Type: ${reportType}</h2>
+                    <p>Generated on: ${currentDate}</p>
+                    <hr>
+                    <h3>System Statistics</h3>
+                    <ul>
+                        <li>Total Users: 25</li>
+                        <li>Total Fields: 150</li>
+                        <li>Active Schedules: 45</li>
+                        <li>System Uptime: 99.8%</li>
+                    </ul>
+                    <h3>Performance Metrics</h3>
+                    <ul>
+                        <li>Database Size: 2.5 GB</li>
+                        <li>Average Response Time: 145ms</li>
+                        <li>Active Sessions: 23</li>
+                    </ul>
+                    <h3>Crop Performance</h3>
+                    <ul>
+                        <li>Average Yield: 2.3 tons/hectare</li>
+                        <li>Success Rate: 85%</li>
+                        <li>Total Revenue: ₹245,000</li>
+                    </ul>
+                </body>
+                </html>
+            `;
+            
+            // Convert HTML to base64 for download
+            return btoa(unescape(encodeURIComponent(htmlContent)));
+        }
+        
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = 'notification ' + type;
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 20px;
+                background: ${type === 'success' ? '#d4edda' : '#f8d7da'};
+                color: ${type === 'success' ? '#155724' : '#721c24'};
+                border: 1px solid ${type === 'success' ? '#c3e6cb' : '#f5c6cb'};
+                border-radius: 8px;
+                z-index: 1000;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            `;
+            document.body.appendChild(notification);
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+    </script>
+
+    <style>
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .user-card {
+            border-left: 4px solid #8b4513;
+        }
+
+        .field-card {
+            border-left: 4px solid #8fbc8f;
+        }
+
+        .schedule-card {
+            border-left: 4px solid #d2b48c;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .metric-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            background: #f0f8e8;
+            border-radius: 8px;
+            border: 2px solid #e8f5e8;
+        }
+
+        .metric-label {
+            color: #4a7c59;
+            font-weight: 500;
+        }
+
+        .metric-value {
+            color: #2d4a2b;
+            font-weight: bold;
+        }
+
+        .fertilizer-card {
+            border-left: 4px solid #d2b48c;
+        }
+
+        .report-card {
+            border-left: 4px solid #8b4513;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto;
+            padding: 0;
+            border: 1px solid #888;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .modal-header {
+            padding: 20px;
+            background: #8b4513;
+            color: white;
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+        }
+
+        .close {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #ddd;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #4a7c59;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e8f5e8;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #8b4513;
+        }
+
+        .modal-actions {
+            padding: 20px;
+            text-align: right;
+            background: #f9f9f9;
+            border-radius: 0 0 8px 8px;
+        }
+
+        .modal-actions .btn {
+            margin-left: 10px;
+        }
+    </style>
+</body>
+</html>

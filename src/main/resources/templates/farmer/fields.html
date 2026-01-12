@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Fields - Crop Cultivation System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-logo">🌾 My Fields</h1>
+            <div class="nav-menu">
+                <a href="/farmer-dashboard" class="nav-link">Dashboard</a>
+                <a href="/logout" class="btn btn-secondary">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content" style="padding: 30px;">
+        <div class="section-header">
+            <h2>My Fields Management</h2>
+            <button class="btn btn-primary" onclick="showAddFieldModal()">Add New Field</button>
+        </div>
+
+        <div class="cards-grid">
+            <div th:each="field : ${fields}" class="card">
+                <h3 th:text="${field.fieldName}">Field Name</h3>
+                <p><strong>Location:</strong> <span th:text="${field.location}">Location</span></p>
+                <p><strong>Area:</strong> <span th:text="${field.areaHectares}">0</span> hectares</p>
+                <p><strong>Soil Type:</strong> <span th:text="${field.soilType}">Soil Type</span></p>
+                <div class="card-actions">
+                    <button class="btn btn-secondary">Edit</button>
+                    <button class="btn btn-danger">Delete</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Field Modal -->
+        <div id="addFieldModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('addFieldModal')">&times;</span>
+                <h3>Add New Field</h3>
+                <form method="post" action="/farmer/fields/add">
+                    <div class="form-group">
+                        <label for="fieldName">Field Name</label>
+                        <input type="text" id="fieldName" name="fieldName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" name="location" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="areaHectares">Area (Hectares)</label>
+                        <input type="number" id="areaHectares" name="areaHectares" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="soilType">Soil Type</label>
+                        <select id="soilType" name="soilType" required>
+                            <option value="">Select Soil Type</option>
+                            <option value="Clay">Clay</option>
+                            <option value="Sandy">Sandy</option>
+                            <option value="Loamy">Loamy</option>
+                            <option value="Silty">Silty</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Field</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function showAddFieldModal() {
+            document.getElementById('addFieldModal').style.display = 'block';
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        
+        window.onclick = function(event) {
+            const modal = document.getElementById('addFieldModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Crop Cultivation System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-logo">🌾 CropCultivation</h1>
+            <div class="nav-menu">
+                <span id="userInfo" class="nav-link"></span>
+                <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="dashboard">
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="sidebar-link active" data-section="dashboard">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                <a href="#fields" class="sidebar-link" data-section="fields">
+                    <span class="icon">🏞️</span> My Fields
+                </a>
+                <a href="#crops" class="sidebar-link" data-section="crops">
+                    <span class="icon">🌾</span> Crops
+                </a>
+                <a href="#schedules" class="sidebar-link" data-section="schedules">
+                    <span class="icon">📅</span> Schedules
+                </a>
+                <a href="#observations" class="sidebar-link" data-section="observations">
+                    <span class="icon">🔍</span> Observations
+                </a>
+                <a href="#fertilizers" class="sidebar-link" data-section="fertilizers">
+                    <span class="icon">🧪</span> Fertilizers
+                </a>
+            </nav>
+        </aside>
+
+        <div class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard-section" class="content-section active">
+                <div class="section-header">
+                    <h2>Dashboard Overview</h2>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">🏞️</div>
+                        <div class="stat-info">
+                            <h3 id="totalFields">0</h3>
+                            <p>Total Fields</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🌱</div>
+                        <div class="stat-info">
+                            <h3 id="activeSchedules">0</h3>
+                            <p>Active Schedules</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📅</div>
+                        <div class="stat-info">
+                            <h3 id="upcomingHarvests">0</h3>
+                            <p>Upcoming Harvests</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard-content">
+                    <div class="card">
+                        <h3>Recent Activities</h3>
+                        <div id="recentActivities" class="activity-list">
+                            <p>Loading activities...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Fields Section -->
+            <section id="fields-section" class="content-section">
+                <div class="section-header">
+                    <h2>My Fields</h2>
+                    <button class="btn btn-primary" onclick="showAddFieldModal()">Add Field</button>
+                </div>
+                <div id="fieldsContainer" class="cards-grid">
+                    <p>Loading fields...</p>
+                </div>
+            </section>
+
+            <!-- Crops Section -->
+            <section id="crops-section" class="content-section">
+                <div class="section-header">
+                    <h2>Available Crops</h2>
+                </div>
+                <div id="cropsContainer" class="cards-grid">
+                    <p>Loading crops...</p>
+                </div>
+            </section>
+
+            <!-- Schedules Section -->
+            <section id="schedules-section" class="content-section">
+                <div class="section-header">
+                    <h2>Crop Schedules</h2>
+                    <button class="btn btn-primary" onclick="showAddScheduleModal()">Add Schedule</button>
+                </div>
+                <div id="schedulesContainer" class="cards-grid">
+                    <p>Loading schedules...</p>
+                </div>
+            </section>
+
+            <!-- Other sections would be similar -->
+        </div>
+    </main>
+
+    <!-- Add Field Modal -->
+    <div id="addFieldModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('addFieldModal')">&times;</span>
+            <h3>Add New Field</h3>
+            <form id="addFieldForm">
+                <div class="form-group">
+                    <label for="fieldName">Field Name</label>
+                    <input type="text" id="fieldName" name="fieldName" required>
+                </div>
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" name="location">
+                </div>
+                <div class="form-group">
+                    <label for="areaHectares">Area (Hectares)</label>
+                    <input type="number" id="areaHectares" name="areaHectares" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="soilType">Soil Type</label>
+                    <input type="text" id="soilType" name="soilType">
+                </div>
+                <button type="submit" class="btn btn-primary">Add Field</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

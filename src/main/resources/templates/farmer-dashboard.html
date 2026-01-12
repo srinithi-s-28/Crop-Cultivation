@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Dashboard - Crop Cultivation System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-logo">🌾 CropCultivation - Farmer</h1>
+            <div class="nav-menu">
+                <span class="nav-link" th:text="'Welcome, ' + ${fullName}"></span>
+                <a href="/logout" class="btn btn-secondary">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="dashboard">
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="sidebar-link active">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                <a href="/fields" class="sidebar-link">
+                    <span class="icon">🏞️</span> My Fields
+                </a>
+                <a href="/crops" class="sidebar-link">
+                    <span class="icon">🌾</span> My Crops
+                </a>
+                <a href="/monitoring" class="sidebar-link">
+                    <span class="icon">🔍</span> Monitoring
+                </a>
+                <a href="/reports" class="sidebar-link">
+                    <span class="icon">📊</span> Reports
+                </a>
+            </nav>
+        </aside>
+
+        <div class="main-content">
+            <div class="section-header">
+                <h2>Farmer Dashboard</h2>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">🏞️</div>
+                    <div class="stat-info">
+                        <h3 id="totalFieldsCount">0</h3>
+                        <p>My Fields</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🌱</div>
+                    <div class="stat-info">
+                        <h3 id="activeCropsCount">0</h3>
+                        <p>Active Schedules</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-info">
+                        <h3>3</h3>
+                        <p>Upcoming Harvests</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-info">
+                        <h3>₹45,000</h3>
+                        <p>Expected Revenue</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-content">
+                <div class="card">
+                    <h3>My Farming Activities</h3>
+                    <ul>
+                        <li>✅ Manage field information and soil data</li>
+                        <li>✅ Plan crop cultivation schedules</li>
+                        <li>✅ Record daily field observations</li>
+                        <li>✅ Track fertilizer applications</li>
+                        <li>✅ Monitor crop growth and health</li>
+                        <li>✅ Record harvest data and yields</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Recent Activities</h3>
+                    <div class="activity-list">
+                        <p>• Recorded observation for Wheat Field A</p>
+                        <p>• Applied NPK fertilizer to Rice Field B</p>
+                        <p>• Scheduled planting for Corn Field C</p>
+                        <p>• Updated soil moisture data</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Upcoming Tasks</h3>
+                    <div class="activity-list">
+                        <p>🔔 Harvest Rice Field B (Due: Nov 15)</p>
+                        <p>🔔 Apply fertilizer to Wheat Field A (Due: Nov 10)</p>
+                        <p>🔔 Plant Corn in Field C (Due: Nov 20)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Update dashboard counts when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            updateDashboardCounts();
+        });
+        
+        function updateDashboardCounts() {
+            // Make AJAX calls to get actual counts from API endpoints
+            fetch('/api/fields', {
+                credentials: 'include',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            })
+                .then(response => {
+                    if (response.ok) {
+                        return response.json();
+                    }
+                    throw new Error('Failed to fetch fields');
+                })
+                .then(fields => {
+                    document.getElementById('totalFieldsCount').textContent = fields.length;
+                })
+                .catch(error => {
+                    console.error('Error fetching fields:', error);
+                    document.getElementById('totalFieldsCount').textContent = '0';
+                });
+                
+            fetch('/api/schedules', {
+                credentials: 'include',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            })
+                .then(response => {
+                    if (response.ok) {
+                        return response.json();
+                    }
+                    throw new Error('Failed to fetch schedules');
+                })
+                .then(schedules => {
+                    const activeSchedules = schedules.filter(s => s.status === 'GROWING' || s.status === 'PLANTED');
+                    document.getElementById('activeCropsCount').textContent = activeSchedules.length;
+                })
+                .catch(error => {
+                    console.error('Error fetching schedules:', error);
+                    document.getElementById('activeCropsCount').textContent = '0';
+                });
+        }
+        
+        // Function to refresh counts (can be called after adding fields)
+        window.refreshDashboardCounts = updateDashboardCounts;
+    </script>
+</body>
+</html>

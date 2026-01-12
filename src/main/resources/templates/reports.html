@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports & Analytics - Crop Cultivation System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-logo">📊 Reports & Analytics</h1>
+            <div class="nav-menu">
+                <a href="/farmer-dashboard" class="nav-link">Dashboard</a>
+                <a href="/fields" class="nav-link">Fields</a>
+                <a href="/crops" class="nav-link">Crops</a>
+                <a href="/monitoring" class="nav-link">Monitoring</a>
+                <a href="/logout" class="btn btn-secondary">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content" style="padding: 40px;">
+        <div class="section-header">
+            <h2>📈 Farm Analytics & Reports</h2>
+            <button class="btn btn-primary" onclick="showGenerateReportModal()">Generate Report</button>
+        </div>
+
+        <!-- Summary Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">🏞️</div>
+                <div class="stat-info">
+                    <h3 th:text="${fields.size()}">0</h3>
+                    <p>Total Fields</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🌾</div>
+                <div class="stat-info">
+                    <h3 th:text="${schedules.size()}">0</h3>
+                    <p>Active Crops</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📅</div>
+                <div class="stat-info">
+                    <h3>3</h3>
+                    <p>Upcoming Harvests</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <div class="stat-info">
+                    <h3>₹45,000</h3>
+                    <p>Expected Revenue</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Report Categories -->
+        <div class="report-categories">
+            <div class="card report-card">
+                <h3>📊 Crop Performance Report</h3>
+                <p>Analyze yield, growth rates, and crop health across all fields</p>
+                <div class="report-metrics">
+                    <div class="metric">
+                        <span class="metric-label">Average Yield:</span>
+                        <span class="metric-value">2.5 tons/hectare</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Success Rate:</span>
+                        <span class="metric-value">85%</span>
+                    </div>
+                </div>
+                <button class="btn btn-secondary">View Details</button>
+            </div>
+
+            <div class="card report-card">
+                <h3>🧪 Fertilizer Usage Report</h3>
+                <p>Track fertilizer consumption, costs, and effectiveness</p>
+                <div class="report-metrics">
+                    <div class="metric">
+                        <span class="metric-label">Total Used:</span>
+                        <span class="metric-value">150 kg</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Cost:</span>
+                        <span class="metric-value">₹8,500</span>
+                    </div>
+                </div>
+                <button class="btn btn-secondary">View Details</button>
+            </div>
+
+            <div class="card report-card">
+                <h3>💧 Water Usage Report</h3>
+                <p>Monitor irrigation patterns and water consumption</p>
+                <div class="report-metrics">
+                    <div class="metric">
+                        <span class="metric-label">Total Usage:</span>
+                        <span class="metric-value">2,500 L</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Efficiency:</span>
+                        <span class="metric-value">92%</span>
+                    </div>
+                </div>
+                <button class="btn btn-secondary">View Details</button>
+            </div>
+
+            <div class="card report-card">
+                <h3>📈 Financial Summary</h3>
+                <p>Revenue, expenses, and profit analysis</p>
+                <div class="report-metrics">
+                    <div class="metric">
+                        <span class="metric-label">Revenue:</span>
+                        <span class="metric-value">₹65,000</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Profit:</span>
+                        <span class="metric-value">₹25,000</span>
+                    </div>
+                </div>
+                <button class="btn btn-secondary">View Details</button>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="section-header" style="margin-top: 40px;">
+            <h3>📋 Recent Activity Log</h3>
+        </div>
+
+        <div class="card activity-log">
+            <div class="activity-list">
+                <p>🌱 Planted Rice in North Field - 3 days ago</p>
+                <p>🧪 Applied NPK fertilizer to Wheat Field - 5 days ago</p>
+                <p>💧 Irrigation completed for all fields - 1 week ago</p>
+                <p>🌾 Harvested Corn from South Field - 2 weeks ago</p>
+                <p>📊 Generated monthly report - 3 weeks ago</p>
+            </div>
+        </div>
+    </main>
+
+    <style>
+        .report-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .report-card {
+            background: linear-gradient(135deg, #f9f7f4 0%, #f0f8e8 100%);
+            border-left: 4px solid #8fbc8f;
+        }
+        
+        .report-metrics {
+            margin: 20px 0;
+        }
+        
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+            padding: 5px 0;
+            border-bottom: 1px solid #e8f5e8;
+        }
+        
+        .metric-label {
+            color: #4a7c59;
+            font-weight: 500;
+        }
+        
+        .metric-value {
+            color: #2d4a2b;
+            font-weight: bold;
+        }
+        
+        .activity-log {
+            background: linear-gradient(135deg, #f0f8e8 0%, #e8f5e8 100%);
+        }
+    </style>
+
+    <!-- Generate Report Modal -->
+    <div id="generateReportModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('generateReportModal')">&times;</span>
+            <h3>📊 Generate Report</h3>
+            <form method="post" action="/reports/generate">
+                <div class="form-group">
+                    <label for="reportType">Report Type</label>
+                    <select id="reportType" name="reportType" required>
+                        <option value="">Select Report Type</option>
+                        <option value="crop-performance">📊 Crop Performance Report</option>
+                        <option value="fertilizer-usage">🧪 Fertilizer Usage Report</option>
+                        <option value="water-usage">💧 Water Usage Report</option>
+                        <option value="financial-summary">📈 Financial Summary</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="dateFrom">From Date</label>
+                    <input type="date" id="dateFrom" name="dateFrom" required>
+                </div>
+                <div class="form-group">
+                    <label for="dateTo">To Date</label>
+                    <input type="date" id="dateTo" name="dateTo" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Generate Report</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function showGenerateReportModal() {
+            document.getElementById('generateReportModal').style.display = 'block';
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        
+        window.onclick = function(event) {
+            const modal = document.getElementById('generateReportModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

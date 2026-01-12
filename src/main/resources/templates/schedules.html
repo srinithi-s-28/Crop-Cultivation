@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Schedules - Crop Cultivation System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-logo">🌾 Crop Schedules</h1>
+            <div class="nav-menu">
+                <a href="/farmer-dashboard" class="nav-link">Dashboard</a>
+                <a href="/fields" class="nav-link">Fields</a>
+                <a href="/monitoring" class="nav-link">Monitoring</a>
+                <a href="/reports" class="nav-link">Reports</a>
+                <a href="/logout" class="btn btn-secondary">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content" style="padding: 40px;">
+        <div class="section-header">
+            <h2>🌱 Crop Schedules Management</h2>
+            <button class="btn btn-primary" onclick="showAddScheduleModal()">Plan New Crop</button>
+        </div>
+
+        <div class="cards-grid">
+            <div th:each="schedule : ${schedules}" class="card">
+                <h3>🌾 <span th:text="${schedule.cropName}">Crop Name</span></h3>
+                <p><strong>📊 Status:</strong> 
+                    <span th:text="${schedule.status}" 
+                          th:class="'status-' + ${schedule.status.toLowerCase()}">Status</span>
+                </p>
+                <p><strong>🌱 Planting Date:</strong> <span th:text="${schedule.plantingDate}">Date</span></p>
+                <p><strong>🌾 Expected Harvest:</strong> <span th:text="${schedule.expectedHarvestDate}">Date</span></p>
+                <div class="card-actions">
+                    <form method="post" action="/schedules/update-status" style="display: inline;">
+                        <input type="hidden" name="scheduleId" th:value="${schedule.id}">
+                        <select name="status" onchange="this.form.submit()" class="status-select">
+                            <option value="PLANNED" th:selected="${schedule.status == 'PLANNED'}">📋 Planned</option>
+                            <option value="PLANTED" th:selected="${schedule.status == 'PLANTED'}">🌱 Planted</option>
+                            <option value="GROWING" th:selected="${schedule.status == 'GROWING'}">🌿 Growing</option>
+                            <option value="HARVESTED" th:selected="${schedule.status == 'HARVESTED'}">🌾 Harvested</option>
+                        </select>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Schedule Modal -->
+        <div id="addScheduleModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('addScheduleModal')">&times;</span>
+                <h3>🌱 Plan New Crop</h3>
+                <form method="post" action="/schedules/add">
+                    <div class="form-group">
+                        <label for="fieldId">Select Field</label>
+                        <select id="fieldId" name="fieldId" required>
+                            <option value="">Select Field</option>
+                            <option th:each="field : ${fields}" th:value="${field.id}" th:text="${field.fieldName}">Field</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="cropName">Crop Name</label>
+                        <select id="cropName" name="cropName" required>
+                            <option value="">Select Crop</option>
+                            <option value="Rice">🌾 Rice</option>
+                            <option value="Wheat">🌾 Wheat</option>
+                            <option value="Corn">🌽 Corn</option>
+                            <option value="Tomato">🍅 Tomato</option>
+                            <option value="Cotton">🌿 Cotton</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="plantingDate">Planting Date</label>
+                        <input type="date" id="plantingDate" name="plantingDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="expectedHarvestDate">Expected Harvest Date</label>
+                        <input type="date" id="expectedHarvestDate" name="expectedHarvestDate" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Create Schedule</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function showAddScheduleModal() {
+            document.getElementById('addScheduleModal').style.display = 'block';
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        
+        window.onclick = function(event) {
+            const modal = document.getElementById('addScheduleModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+
+    <style>
+        .status-planned { color: #6c757d; }
+        .status-planted { color: #28a745; }
+        .status-growing { color: #17a2b8; }
+        .status-harvested { color: #ffc107; }
+        
+        .status-select {
+            padding: 8px 12px;
+            border: 2px solid #8fbc8f;
+            border-radius: 8px;
+            background: white;
+            font-size: 14px;
+        }
+    </style>
+</body>
+</html>

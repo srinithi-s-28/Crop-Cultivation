@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Selection - Crop Cultivation System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-logo">🌾 CropCultivation</h1>
+            <div class="nav-menu">
+                <a href="/register" class="nav-link">Register</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="auth-container">
+        <div class="login-selection-container">
+            <h1>Choose Your Login Type</h1>
+            <p>Select the appropriate login portal for your role</p>
+            
+            <div class="login-options">
+                <div class="login-option">
+                    <div class="login-icon">👨‍🌾</div>
+                    <h3>Farmer Login</h3>
+                    <p>Access your fields, crops, and farming activities</p>
+                    <a href="/farmer-login" class="btn btn-primary">Login as Farmer</a>
+                </div>
+                
+                <div class="login-option">
+                    <div class="login-icon">👨‍💼</div>
+                    <h3>Admin Login</h3>
+                    <p>Manage users, system settings, and monitor activities</p>
+                    <a href="/admin-login" class="btn btn-secondary">Login as Admin</a>
+                </div>
+            </div>
+            
+            <div class="register-link">
+                <p>Don't have an account? <a href="/register">Register here</a></p>
+            </div>
+        </div>
+    </main>
+
+    <style>
+        .login-selection-container {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .login-selection-container h1 {
+            font-size: 2.5rem;
+            color: #2d4a2b;
+            margin-bottom: 15px;
+        }
+        
+        .login-selection-container > p {
+            font-size: 1.2rem;
+            color: #4a7c59;
+            margin-bottom: 50px;
+        }
+        
+        .login-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .login-option {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(45, 74, 43, 0.15);
+            border: 3px solid #e8f5e8;
+            transition: all 0.3s ease;
+        }
+        
+        .login-option:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(45, 74, 43, 0.25);
+            border-color: #8fbc8f;
+        }
+        
+        .login-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        .login-option h3 {
+            font-size: 1.8rem;
+            color: #2d4a2b;
+            margin-bottom: 15px;
+        }
+        
+        .login-option p {
+            color: #4a7c59;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .register-link {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #e8f5e8;
+        }
+        
+        .register-link a {
+            color: #4a7c59;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .register-link a:hover {
+            color: #2d4a2b;
+        }
+    </style>
+</body>
+</html>

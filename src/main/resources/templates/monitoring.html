@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Field Monitoring - Crop Cultivation System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-logo">🔍 Field Monitoring</h1>
+            <div class="nav-menu">
+                <a href="/farmer-dashboard" class="nav-link">Dashboard</a>
+                <a href="/fields" class="nav-link">Fields</a>
+                <a href="/crops" class="nav-link">Crops</a>
+                <a href="/reports" class="nav-link">Reports</a>
+                <a href="/logout" class="btn btn-secondary">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content" style="padding: 40px;">
+        <div class="section-header">
+            <h2>🔍 Field Monitoring & Observations</h2>
+            <button class="btn btn-primary" onclick="showAddObservationModal()">Add Observation</button>
+        </div>
+
+        <div class="monitoring-grid">
+            <div class="card monitoring-card">
+                <h3>🌡️ Weather Conditions</h3>
+                <div class="weather-info">
+                    <p><strong>Temperature:</strong> 28°C</p>
+                    <p><strong>Humidity:</strong> 65%</p>
+                    <p><strong>Rainfall:</strong> 5mm (last 24h)</p>
+                    <p><strong>Wind Speed:</strong> 12 km/h</p>
+                </div>
+            </div>
+
+            <div class="card monitoring-card">
+                <h3>🌱 Growth Stages</h3>
+                <div class="growth-stages">
+                    <div class="stage-item">
+                        <span class="stage-icon">🌱</span>
+                        <span>Germination - 3 fields</span>
+                    </div>
+                    <div class="stage-item">
+                        <span class="stage-icon">🌿</span>
+                        <span>Vegetative - 2 fields</span>
+                    </div>
+                    <div class="stage-item">
+                        <span class="stage-icon">🌾</span>
+                        <span>Flowering - 1 field</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card monitoring-card">
+                <h3>🐛 Pest & Disease Alert</h3>
+                <div class="alert-list">
+                    <div class="alert-item low">
+                        <span class="alert-icon">🟢</span>
+                        <span>Low risk - Aphids detected</span>
+                    </div>
+                    <div class="alert-item medium">
+                        <span class="alert-icon">🟡</span>
+                        <span>Medium risk - Leaf spot observed</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card monitoring-card">
+                <h3>💧 Irrigation Status</h3>
+                <div class="irrigation-info">
+                    <p><strong>Last Irrigation:</strong> 2 days ago</p>
+                    <p><strong>Soil Moisture:</strong> 45%</p>
+                    <p><strong>Next Scheduled:</strong> Tomorrow</p>
+                    <button class="btn btn-secondary">Schedule Irrigation</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-header" style="margin-top: 40px;">
+            <h3>📊 Recent Observations</h3>
+        </div>
+
+        <div class="cards-grid">
+            <div th:each="schedule : ${schedules}" class="card observation-card">
+                <h4 th:text="${schedule.cropName}">Crop Name</h4>
+                <p><strong>Field:</strong> Field A</p>
+                <p><strong>Last Observation:</strong> 2 days ago</p>
+                <p><strong>Growth Stage:</strong> Vegetative</p>
+                <p><strong>Health Status:</strong> <span class="health-good">Good</span></p>
+                <div class="card-actions">
+                    <button class="btn btn-primary">View Details</button>
+                    <button class="btn btn-secondary">Add Note</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <style>
+        .monitoring-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .monitoring-card {
+            background: linear-gradient(135deg, #f0f8e8 0%, #e8f5e8 100%);
+        }
+        
+        .weather-info p, .irrigation-info p {
+            margin: 8px 0;
+            color: #4a7c59;
+        }
+        
+        .stage-item, .alert-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+            padding: 8px;
+            border-radius: 8px;
+            background: white;
+        }
+        
+        .alert-item.low { border-left: 4px solid #28a745; }
+        .alert-item.medium { border-left: 4px solid #ffc107; }
+        .alert-item.high { border-left: 4px solid #dc3545; }
+        
+        .health-good { color: #28a745; font-weight: bold; }
+        .health-fair { color: #ffc107; font-weight: bold; }
+        .health-poor { color: #dc3545; font-weight: bold; }
+        
+        .observation-card {
+            border-left: 4px solid #8fbc8f;
+        }
+    </style>
+
+    <!-- Add Observation Modal -->
+    <div id="addObservationModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('addObservationModal')">&times;</span>
+            <h3>🔍 Add Field Observation</h3>
+            <form method="post" action="/observations/add">
+                <div class="form-group">
+                    <label for="scheduleId">Select Crop Schedule</label>
+                    <select id="scheduleId" name="scheduleId" required>
+                        <option value="">Select Schedule</option>
+                        <option th:each="schedule : ${schedules}" th:value="${schedule.id}" th:text="${schedule.cropName}">Schedule</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="observationDate">Observation Date</label>
+                    <input type="date" id="observationDate" name="observationDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="growthStage">Growth Stage</label>
+                    <select id="growthStage" name="growthStage" required>
+                        <option value="">Select Stage</option>
+                        <option value="Germination">🌱 Germination</option>
+                        <option value="Vegetative">🌿 Vegetative</option>
+                        <option value="Flowering">🌸 Flowering</option>
+                        <option value="Fruiting">🌾 Fruiting</option>
+                        <option value="Maturity">🌾 Maturity</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="temperature">Temperature (°C)</label>
+                    <input type="number" id="temperature" name="temperature" placeholder="e.g., 28">
+                </div>
+                <div class="form-group">
+                    <label for="pestIssues">Pest Issues</label>
+                    <input type="text" id="pestIssues" name="pestIssues" placeholder="e.g., Aphids detected">
+                </div>
+                <div class="form-group">
+                    <label for="notes">Additional Notes</label>
+                    <textarea id="notes" name="notes" rows="3" placeholder="Any additional observations..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Observation</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function showAddObservationModal() {
+            document.getElementById('addObservationModal').style.display = 'block';
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        
+        window.onclick = function(event) {
+            const modal = document.getElementById('addObservationModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
